@@ -239,24 +239,16 @@ in
       in
       {
         "udevadm@1" = defaults // {
-          description = "";
-          command = "${cfg.package}/bin/udevadm settle -t 0";
-        };
-        "udevadm@2" = defaults // {
-          description = "";
-          command = "${cfg.package}/bin/udevadm control --reload";
-        };
-        "udevadm@3" = defaults // {
           description = "requesting device events";
           command = "${cfg.package}/bin/udevadm trigger -c add -t devices";
         };
-        "udevadm@4" = defaults // {
+        "udevadm@2" = defaults // {
           description = "requesting subsystem events";
           command = "${cfg.package}/bin/udevadm trigger -c add -t subsystems";
         };
-        "udevadm@5" = defaults // {
+        "udevadm@3" = defaults // {
           description = "waiting for udev to finish";
-          command = "${cfg.package}/bin/udevadm settle -t 30";
+          command = "${cfg.package}/bin/udevadm settle";
         };
       };
 
@@ -285,29 +277,19 @@ in
 
       finit.run = {
         "udevadm@1" = {
-          command = "udevadm settle -t 0";
+          command = "udevadm trigger -c add -t devices";
           conditions = "service/udevd/ready";
           priority = 200;
         };
         "udevadm@2" = {
-          command = "udevadm control --reload";
+          command = "udevadm trigger -c add -t subsystems";
           conditions = "service/udevd/ready";
           priority = 210;
         };
         "udevadm@3" = {
-          command = "udevadm trigger -c add -t devices";
+          command = "udevadm settle";
           conditions = "service/udevd/ready";
           priority = 220;
-        };
-        "udevadm@4" = {
-          command = "udevadm trigger -c add -t subsystems";
-          conditions = "service/udevd/ready";
-          priority = 230;
-        };
-        "udevadm@5" = {
-          command = "udevadm settle -t 30";
-          conditions = "service/udevd/ready";
-          priority = 240;
         };
       };
 

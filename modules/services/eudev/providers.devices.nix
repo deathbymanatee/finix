@@ -24,7 +24,7 @@
           '')
         ];
       };
-      settled = "run/udevadm:5/success";
+      settled = "run/udevadm:3/success";
       supportedFeatures.database = true;
     };
   };
